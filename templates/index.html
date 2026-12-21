@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Fuel Efficiency Classifier</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #1e293b;
+            padding: 35px 15px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: #173b65;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+        }
+
+        h2 {
+            color: #173b65;
+            margin-bottom: 22px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        small {
+            display: block;
+            color: #64748b;
+            margin-top: 6px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            background: #1d4ed8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e40af;
+        }
+
+        .result, .error {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            line-height: 1.7;
+        }
+
+        .result {
+            background: #ecfdf5;
+            border: 1px solid #86efac;
+            color: #166534;
+        }
+
+        .error {
+            background: #fef2f2;
+            border: 1px solid #fca5a5;
+            color: #991b1b;
+        }
+
+        .info {
+            margin-top: 22px;
+            padding: 18px;
+            background: #eff6ff;
+            border-radius: 10px;
+            line-height: 1.8;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            margin-top: 25px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Car Fuel Efficiency Classifier</h1>
+        <p>
+            Machine Learning based classification system
+            that predicts a car's fuel efficiency category.
+        </p>
+    </header>
+
+    <div class="card">
+
+        <h2>Enter Car Specifications</h2>
+
+        <form method="POST">
+
+            <div class="grid">
+
+                <div>
+                    <label>Displacement (cubic inches)</label>
+                    <input type="number" step="any" name="displacement"
+                           min="68" max="455" required
+                           value="{{ submitted_values.get('displacement', '') }}">
+                    <small>Range: 68 – 455</small>
+                </div>
+
+                <div>
+                    <label>Cylinders</label>
+                    <input type="number" name="cylinders"
+                           min="3" max="8" step="1" required
+                           value="{{ submitted_values.get('cylinders', '') }}">
+                    <small>Range: 3 – 8</small>
+                </div>
+
+                <div>
+                    <label>Horsepower</label>
+                    <input type="number" step="any" name="horsepower"
+                           min="46" max="230" required
+                           value="{{ submitted_values.get('horsepower', '') }}">
+                    <small>Range: 46 – 230</small>
+                </div>
+
+                <div>
+                    <label>Weight (pounds)</label>
+                    <input type="number" step="any" name="weight"
+                           min="1613" max="5140" required
+                           value="{{ submitted_values.get('weight', '') }}">
+                    <small>Range: 1613 – 5140</small>
+                </div>
+
+                <div>
+                    <label>Acceleration (seconds)</label>
+                    <input type="number" step="any" name="acceleration"
+                           min="8" max="24.8" required
+                           value="{{ submitted_values.get('acceleration', '') }}">
+                    <small>Range: 8 – 24.8</small>
+                </div>
+
+                <div>
+                    <label>Model Year</label>
+                    <input type="number" name="model_year"
+                           min="70" max="82" step="1" required
+                           value="{{ submitted_values.get('model_year', '') }}">
+                    <small>Dataset year codes: 70 – 82</small>
+                </div>
+
+            </div>
+
+            <button type="submit">Predict Fuel Efficiency</button>
+
+        </form>
+
+        {% if prediction %}
+        <div class="result">
+            <h2>Prediction Result</h2>
+            <p><strong>Fuel Efficiency Category:</strong> {{ prediction }}</p>
+
+            <h3>Submitted Measurements</h3>
+            {% for key, value in submitted_values.items() %}
+                <p><strong>{{ key.replace('_', ' ').title() }}:</strong> {{ value }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="error">
+            <strong>Input Error:</strong> {{ error }}
+        </div>
+        {% endif %}
+
+        <div class="info">
+            <h3>Model Information</h3>
+            <p><strong>Selected Model:</strong> {{ model_name }}</p>
+            <p><strong>Held-out Test Accuracy:</strong> {{ test_accuracy }}%</p>
+            <p><strong>Held-out Test Macro F1:</strong> {{ test_macro_f1 }}%</p>
+            <p>
+                <strong>Limitation:</strong>
+                Predictions are based on historical Auto MPG dataset
+                patterns. Actual fuel efficiency may vary due to road,
+                driving, maintenance and environmental conditions.
+            </p>
+        </div>
+
+    </div>
+
+    <footer>
+        Car Fuel Efficiency Classification | AI Lab 13
+    </footer>
+
+</div>
+
+</body>
+</html>
