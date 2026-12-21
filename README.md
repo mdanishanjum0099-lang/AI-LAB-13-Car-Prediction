@@ -241,10 +241,14 @@ The project demonstrates how supervised machine learning can classify automobile
 
 Two classification algorithms were compared, and Decision Tree achieved better validation performance. The selected model was integrated into a Flask web application for interactive predictions.
 
-## 14. Screenshots
 
-Add screenshots of the following:
+## 14. Application Screenshots
 
-1. Website homepage with input fields.
-2. Successful prediction result.
-3. Invalid input validation message.
+### Homepage
+![Homepage](screenshots/homepage.png)
+
+### Successful Prediction
+![Prediction Result](screenshots/prediction.png)
+
+### Input Validation
+![Input Validation](screenshots/validation.png)
